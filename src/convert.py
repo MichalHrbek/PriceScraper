@@ -16,7 +16,7 @@ if __name__ == "__main__":
 		for j in json.loads(open(i, encoding='utf-8').read()):
 			if j["store"] == "albert":
 				j["url"] = "https://www.albert.cz" + j["id"]
-				j["id"] = int(j["id"].split(os.path.sep)[-1])
+				j["id"] = int(j["id"].split("/")[-1])
 				if j["unit_label"] != None:
 					s = j["unit_label"].split()
 					j["unit_price"] = float(s[3].replace(",", "."))
