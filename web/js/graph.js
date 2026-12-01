@@ -2,8 +2,7 @@ import { getItemTimeline, getItemUnparsed, roundToHour, filterDate } from "./mod
 
 const CURRENCY = "CZK";
 const ctx = document.getElementById('chart');
-// ?ids[]=tesco%2F2001019141652.csv&ids[]=tesco%2F2001130909583.csv&ids[]=tesco%2F2001000151875.csv&ids[]=tesco%2F2001130898559.csv&ids[]=tesco%2F2001130294293.csv&ids[]=tesco%2F2001130907487.csv&ids[]=tesco%2F2001130294254.csv&ids[]=tesco%2F2001130905057.csv&ids[]=tesco%2F2001130905063.csv&ids[]=tesco%2F2001130905073.csv&ids[]=albert%2F20480905.csv&ids[]=albert%2F22459466.csv&ids[]=albert%2F27344064.csv&ids[]=albert%2F26109718.csv&ids[]=albert%2F21976056.csv&ids[]=billa%2F82322229.csv&ids[]=billa%2F82316363.csv&ids[]=billa%2F82315094.csv
-const params = new URLSearchParams(window.location.search);
+const params = new URLSearchParams(window.location.hash.slice(1) ? window.location.hash : window.location.search); // Backwards compatibility for old links using ? instead of #
 var startTime = Number.MIN_SAFE_INTEGER;
 var endTime = Number.MAX_SAFE_INTEGER;
 
